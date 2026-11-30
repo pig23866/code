@@ -120,15 +120,6 @@ int main()
         }
     }
 
-    int slowestTime = times[0];
-    for (int i = 1; i < n; i++)
-    {
-        if (times[i] > slowestTime)
-        {
-            slowestTime = times[i];
-        }
-    }
-
     cout << "======Marathon======" << endl;
     for (int i = 0; i < n; i++)
     {
