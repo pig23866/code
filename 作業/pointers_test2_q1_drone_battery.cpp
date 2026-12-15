@@ -10,7 +10,6 @@ bool executeFlight(int* battery, int minutes) {
     *battery -= consumption;
     return true;
 }
-
 // 檢查並顯示電池狀態
 void checkBattery(const int* battery) {
     if (*battery >= 20) {
@@ -44,7 +43,6 @@ int main() {
     cout << "Flight Time: " << minutes << " minutes" << endl;
     cout << "Power Consumption: " << consumption << "%" << endl;
     cout << endl;
-
     if (executeFlight(&battery, minutes)) {
         cout << "Flight Completed!" << endl;
         cout << "Remaining Battery: " << battery << "%" << endl;

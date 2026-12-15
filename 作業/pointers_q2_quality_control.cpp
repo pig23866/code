@@ -14,7 +14,6 @@ void calibrateSize(int* size) {
 int main() {
     int n;
     int sizes[30];
-
     cout << "===== Production Quality Control =====" << endl;
     cout << "Enter number of products: ";
     cin >> n;
