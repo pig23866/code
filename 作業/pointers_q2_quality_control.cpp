@@ -1,8 +1,17 @@
+/*
+ * 題目來源：題目/C++程式設計_Pointers情境題_題目卷.pdf
+ * 題號與名稱：第二題｜工廠生產線品質校正系統（Medium，25 分）
+ * 情境說明：零件合格範圍為 95～105 mm；模擬校正資料：小於 95 改為 95，大於 105 改為 105，其餘不變。
+ * 程式要求與限制：
+ *   1. 輸入零件數量 N（1～30），使用 sizes[30] 儲存尺寸（須大於 0）。
+ *   2. 實作 void calibrateSize(int* size)，透過 *size 修改原始資料，並以 calibrateSize(&sizes[i]) 呼叫。
+ *   3. 校正前統計不在 95～105 範圍內的零件數，校正後輸出各尺寸與平均尺寸（小數點後兩位）。
+ *   4. 必須使用 sizes[30]、for 迴圈與 void calibrateSize(int* size)；不得使用 vector、struct 或 class。
+ */
 #include <iostream>
 #include <iomanip>
 using namespace std;
 
-// 指標函式：透過解參考運算子 *size 直接修改原始陣列元素
 void calibrateSize(int* size) {
     if (*size < 95) {
         *size = 95;
@@ -12,55 +21,41 @@ void calibrateSize(int* size) {
 }
 
 int main() {
-    int n;
-    int sizes[30];
+    int n, sizes[30];
+    int needCalibration = 0;
+    double sum = 0;
+
     cout << "===== Production Quality Control =====" << endl;
     cout << "Enter number of products: ";
     cin >> n;
-
-    // 驗證零件數量 N（1 ~ 30）
-    while (n < 1 || n > 30) {
-        cout << "Invalid number! Please enter N (1-30): ";
-        cin >> n;
+    if (n < 1 || n > 30) {
+        return 0;
     }
 
     cout << endl;
-
-    // 輸入各零件尺寸，並驗證必須大於 0
     for (int i = 0; i < n; i++) {
-        cout << "Product " << (i + 1) << " size: ";
+        cout << "Product " << i + 1 << " size: ";
         cin >> sizes[i];
-        while (sizes[i] <= 0) {
-            cout << "Invalid size! Size must be greater than 0. Product " << (i + 1) << " size: ";
-            cin >> sizes[i];
+        if (sizes[i] <= 0) {
+            return 0;
         }
-    }
-
-    // 校正前，統計不在 95 ~ 105 範圍內的零件數量
-    int needCalibration = 0;
-    for (int i = 0; i < n; i++) {
         if (sizes[i] < 95 || sizes[i] > 105) {
             needCalibration++;
         }
     }
 
-    // 呼叫指標函式校正全部零件並輸出結果
     cout << endl;
     cout << "===== Calibration Results =====" << endl;
-    int sum = 0;
     for (int i = 0; i < n; i++) {
-        calibrateSize(&sizes[i]); // 依題目要求傳入陣列元素位址
-        cout << "Product " << (i + 1) << ": " << sizes[i] << " mm" << endl;
+        calibrateSize(&sizes[i]);
+        cout << "Product " << i + 1 << ": " << sizes[i] << " mm" << endl;
         sum += sizes[i];
     }
-
-    // 計算校正後的平均尺寸（顯示至小數點後兩位）
-    double average = static_cast<double>(sum) / n;
 
     cout << endl;
     cout << "===== Quality Report =====" << endl;
     cout << "Products Requiring Calibration: " << needCalibration << endl;
-    cout << "Average Size After Calibration: " << fixed << setprecision(2) << average << " mm" << endl;
+    cout << "Average Size After Calibration: " << fixed << setprecision(2) << sum / n << " mm" << endl;
 
     return 0;
 }
