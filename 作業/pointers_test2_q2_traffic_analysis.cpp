@@ -22,11 +22,11 @@ int calculateTotal(const int* ptr, int n) {
 }
 
 double calculateAverage(const int* ptr, int n) {
-    double total = 0;
+    int total = 0;
     for (int i = 0; i < n; i++) {
         total += *(ptr + i);
     }
-    return total / n;
+    return (double)total / n;
 }
 
 int findPeakHour(const int* ptr, int n) {
@@ -45,8 +45,10 @@ int main() {
     cout << "===== Traffic Monitoring System =====" << endl;
     cout << "Enter number of hours: ";
     cin >> n;
-    if (n < 1 || n > 24) {
-        return 0;
+    while (n < 1 || n > 24) {
+        cout << "Invalid input" << endl;
+        cout << "Enter number of hours: ";
+        cin >> n;
     }
 
     cout << endl;
@@ -54,7 +56,8 @@ int main() {
         cout << "Hour " << i + 1 << " traffic: ";
         cin >> traffic[i];
         if (traffic[i] < 0) {
-            return 0;
+            cout << "Invalid input" << endl;
+            i--;
         }
     }
 
