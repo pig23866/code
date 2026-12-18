@@ -1,5 +1,4 @@
 #include <iostream>
-#include <iomanip>
 using namespace std;
 void calibrateSize(int* size){
     if(*size < 95){
