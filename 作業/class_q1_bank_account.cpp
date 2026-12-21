@@ -17,7 +17,9 @@ private:
 
 public:
     void setBalance(int amount) {
-        balance = amount;
+        if (amount >= 0) {
+            balance = amount;
+        }
     }
 
     void deposit(int amount) {
@@ -43,11 +45,7 @@ public:
     }
 
     void showBalance() {
-        cout << "Current Balance: $" << balance << endl;
-    }
-
-    int getBalance() {
-        return balance;
+        cout << "$" << balance << endl;
     }
 };
 
@@ -70,15 +68,19 @@ int main() {
 
     cout << endl;
     cout << "===== Account Report =====" << endl;
-    cout << "Initial Balance: $" << account.getBalance() << endl;
+    cout << "Initial Balance: ";
+    account.showBalance();
 
     account.deposit(depositAmount);
+    cout << "Current Balance: ";
     account.showBalance();
 
     account.withdraw(withdrawAmount);
+    cout << "Current Balance: ";
     account.showBalance();
 
-    cout << "Final Balance: $" << account.getBalance() << endl;
+    cout << "Final Balance: ";
+    account.showBalance();
 
     return 0;
 }
