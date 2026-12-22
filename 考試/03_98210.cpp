@@ -1,33 +1,52 @@
 #include <iostream>
 using namespace std;
-int main() {
-    char password[50];
-    cout << "Enter password : ";
-    cin >> password;
 
-    int length = 0;
-    bool hasUpper = false;
-    bool hasDigit = false;
+class Fan
+{
+private:
+    int level;
 
-    for (int i = 0; password[i] != '\0'; i++) {
-        length++;
-        if (password[i] >= 'A' && password[i] <= 'Z') {
-            hasUpper = true;
+public:
+    Fan(){
+        level = 0;
+    }
+    void press(){
+        level = (level + 1) % 4;
+    }
+    void show(){
+        if (level == 0){
+            cout << "off" << endl;
         }
-        if (password[i] >= '0' && password[i] <= '9') {
-            hasDigit = true;
+        else if (level == 1){
+            cout << "low" << endl;
+        }
+        else if (level == 2){
+            cout << "medium" << endl;
+        }
+        else{
+            cout << "high" << endl;
         }
     }
+};
 
-    cout << "password length: " << length << endl;
-    cout << "Contains uppercase: " << (hasUpper ? "yes" : "no") << endl;
-    cout << "Contains number: " << (hasDigit ? "yes" : "no") << endl;
+int main()
+{
+    cout << "please input press times:";
+    int t;
+    cin >> t;
 
-    if (length >= 8 && hasUpper && hasDigit) {
-        cout << "Result:Strong Password" << endl;
-    } else {
-        cout << "Result:Weak Password" << endl;
+    if (t < 0)
+    {
+        cout << "Invalid Input" << endl;
+        return 0;
     }
+
+    Fan fan;
+    for (int i = 0; i < t; i++)
+    {
+        fan.press();
+    }
+    fan.show();
 
     return 0;
 }

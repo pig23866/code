@@ -1,44 +1,26 @@
 #include <iostream>
 using namespace std;
-int main() {
-    int n;
-    int passCount = 0;
-    int failCount = 0;
-    for (int i = 0; i < 1; i++) {
-        cout << "請輸入學生數量: ";
-        cin >> n;
-        if (n < 0 || n > 30) {
-            cout << "【錯誤】！" << endl;
-            i--; 
-        }
+void splitTime(int total, int *hours, int *minutes, int *seconds)
+{
+    *hours = total / 3600;
+    *minutes = (total % 3600) / 60;
+    *seconds = total % 60;
+}
+int main()
+{
+    int total, hours, minutes, seconds;
+    cout << "input time:";
+    cin >> total;
+    if (total < 0 || total > 86399)
+    {
+        cout << "Invalid Time" << endl;
     }
-    
-        
-    int scores[n];
-    cout << "=== 請輸入" << n <<"位學生的成績 ===" << endl;
-    for (int i = 0; i < n ; i++) {
-        cout << "請輸入學生 " << (i + 1) << " 的成績: ";
-        cin >> scores[i];
-        if (scores[i] < 0 || scores[i] > 100) {
-            cout << "【錯誤】成績必須介於 0 到 100 之間，請重新輸入！" << endl;
-            i--;
-        }
+    else
+    {
+        splitTime(total, &hours, &minutes, &seconds);
+        cout << hours << " h ";
+        cout << minutes << " min ";
+        cout << seconds << " s";
     }
-
-    cout << endl;
-
-    for (int i = 0; i < n ; i++) {
-        if (scores[i] >= 60) {
-            passCount++; 
-            cout << "Student"<< (i + 1) <<":Pass"<< endl;
-            } 
-        else {
-            failCount++;
-            cout << "Student"<< (i + 1) <<":Fail"<< endl;   
-        }
-    }
-    cout << endl;
-    cout << "Total Pass: " << passCount << endl;
-    cout << "Total Fail: " << failCount << endl;   
     return 0;
 }
