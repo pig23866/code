@@ -20,14 +20,17 @@
 code/
 ├── .gitignore              # Git 忽略設定（自動排除 *.exe、*.obj 等編譯產物）
 ├── README.md               # 專案總覽與說明文件
-├── 作業/                                    # 綜合專案、課堂作業與指標情境練習
+├── 作業/                                    # 綜合專案、課堂作業、指標與類別情境練習
 │   ├── Untitled-1.cpp                       # 學生成績管理系統
 │   ├── Untitled-2.cpp                       # 一週咖啡銷售分析系統
 │   ├── Untitled-3.cpp                       # 電影院訂票與座位管理系統
+│   ├── class_q1_bank_account.cpp            # [Class 練習] 銀行帳戶存提款管理系統
+│   ├── class_q2_hotel_room.cpp              # [Class 練習] 飯店房間預訂管理系統
 │   ├── pointers_q1_water_tank.cpp           # [Pointers 測驗一] 智慧水塔水位控制系統
 │   ├── pointers_q2_quality_control.cpp      # [Pointers 測驗一] 工廠生產線品質校正系統
 │   ├── pointers_test2_q1_drone_battery.cpp  # [Pointers 測驗二] 無人機電池電量管理系統
-│   └── pointers_test2_q2_traffic_analysis.cpp # [Pointers 測驗二] 智慧交通車流量分析系統
+│   ├── pointers_test2_q2_traffic_analysis.cpp # [Pointers 測驗二] 智慧交通車流量分析系統
+│   └── 無註解版/                            # 對應 class / pointers 作業之無註解精簡版 (`*_clean.cpp`)
 ├── 期中考/                                  # 期中考模擬考題庫（題庫一 & 題庫二考試簡化版）
 │   ├── 01.cpp                               # [題庫一 第一題] 學生考試成績判定系統
 │   ├── 02.cpp                               # [題庫一 第二題] 校園販賣機結帳系統
@@ -38,6 +41,11 @@ code/
 │   ├── 33.cpp                               # [題庫二 題目三] 密碼安全性系統
 │   ├── 44.cpp                               # [題庫二 題目四] 倉庫庫存管理與補貨系統（考試簡化版）
 │   └── 無註解版/                            # 對應期中考題庫之無註解精簡版 (`01_clean.cpp` ~ `44_clean.cpp`)
+├── 期末考/                                  # 期末考實機測驗程式碼
+│   ├── 01_98210.cpp                         # 時間換算系統 (`splitTime`)
+│   ├── 02_98210.cpp                         # 最長連續下降區間 (`longestDrop`)
+│   ├── 03_98210.cpp                         # 電風扇風速切換系統 (`class Fan`)
+│   └── 04_98210.cpp                         # 隊伍戰績計分系統 (`class Team`)
 ├── test/                                    # 課堂練習與測試程式 (`98210_01.cpp` ~ `98210_05_all.cpp`)
 └── 考試/                                    # 隨堂實機測驗程式碼
     ├── 01_98210.cpp        # 課堂測驗：學生成績及格統計
@@ -60,6 +68,8 @@ code/
 | **`pointers_q2_quality_control.cpp`** | **工廠生產線品質校正系統** | • 固定陣列 `sizes[30]` 儲存零件尺寸與異常統計<br>• 透過指標函式 `calibrateSize(&sizes[i])` 直接修改原始陣列數值<br>• 計算並輸出校正後平均尺寸（小數點後兩位） |
 | **`pointers_test2_q1_drone_battery.cpp`** | **無人機電池電量管理系統** | • 實作 `executeFlight(int* battery, int minutes)` 檢查電量並以 `*battery` 扣電<br>• 實作 `checkBattery(const int* battery)` 判定正常、低電量或耗盡狀態 |
 | **`pointers_test2_q2_traffic_analysis.cpp`** | **智慧交通車流量分析系統** | • 以 `traffic[24]` 記錄各時段車流量並判定壅塞等級<br>• `calculateTotal`、`calculateAverage`、`findPeakHour` 皆使用指標運算 `*(ptr + i)` 讀取元素 |
+| **`class_q1_bank_account.cpp`** | **銀行帳戶存提款管理系統** | • `class BankAccount` 封裝 `private balance`<br>• 提供 `setBalance`、`deposit`、`withdraw`、`showBalance` 與金額驗證 |
+| **`class_q2_hotel_room.cpp`** | **飯店房間預訂管理系統** | • `class HotelRoom` 與物件陣列 `rooms[5]`（101~105）<br>• 提供查詢、訂房與統計功能之選單迴圈 |
 
 ---
 
@@ -93,6 +103,17 @@ code/
   * 使用 `char password[50]` 搭配 `setw(50)` 讀取密碼（最多 49 字元，保留 `'\0'`），以 `for` 迴圈逐字計算長度並檢查大寫字母（`'A'~'Z'`）與數字（`'0'~'9'`）；同時滿足「長度 $\ge 8$、含大寫、含數字」三項條件才判定為 `Strong Password`。
 * **`44.cpp` - 題目四：倉庫庫存管理與補貨系統**
   * 輸入商品種類數 `n`（`1~30`）與各項非負庫存量 `stock[30]`，實作 `calculateTotal()`（總庫存）、`countLowStock()`（庫存 `< 10` 的商品種類數）、`findLowestStock()`（最低庫存量）及 `calculateRestock()`（庫存 `< 10` 時補足至 20 件），輸出補貨清單與總補貨量。
+
+---
+
+### 3. 期末考實機測驗 (`期末考/`)
+
+| 檔案名稱 | 題目內容 | 主要技術點 |
+| :--- | :--- | :--- |
+| **`01_98210.cpp`** | **時間換算系統** | • 指標回傳 `splitTime(total, &hours, &minutes, &seconds)` 與範圍驗證 (`0~86399`) |
+| **`02_98210.cpp`** | **最長連續下降區間** | • `longestDrop(const int* data, int n, int* start)` 以指標運算 `*(data + i)` 掃描並回傳長度與起始索引 |
+| **`03_98210.cpp`** | **電風扇風速切換系統** | • `class Fan` 封裝 `level`，`press()` 循環切換檔位，`show()` 輸出最終結果 |
+| **`04_98210.cpp`** | **隊伍戰績計分系統** | • `class Team` 封裝 `score`，`record()` 累計戰績（勝+3 / 和+1 / 敗+0），`getscore()` 回傳總分 |
 
 ---
 
